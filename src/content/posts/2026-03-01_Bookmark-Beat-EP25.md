@@ -88,7 +88,7 @@ So, if anything in this newsletter resonates with you (especially in the "B" sec
 >What makes music “real” — is it the instruments, the voice, the creator’s intention or something else entirely? Dustin Ballard, the creative force behind the viral channel “There I Ruined It,” explores the weird, wonderful and sometimes unsettling ways AI is reshaping music. With fiddle solos and AI-powered mashups of your favorite songs, he invites us to ask: Are new tools fostering creativity, or just making noise?
 
 
-<br/>
+---
 
 ## Other cool things from the internet
 
