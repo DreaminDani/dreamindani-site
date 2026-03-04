@@ -137,7 +137,7 @@ I'm not an oracle and I can't predict how much better these tools are actually g
 
 Yet I am "vibe coding". I am trying all these "slick tools" and getting frustrated by them. I am also lucky enough that my company values humans in the loop for decision making and isn't just copying competitors whole-cloth. But damn is it hard to answer that question, "what share of design work could be automated by AI?"
 
-The answer, like most thing in our field, is "it depends."
+The answer, like most things in our field, is "it depends."
 
 For example, I've been working on a Mac OS application to make it easier to sync files from my home media server to my partner's old-school MP3 player. I've never written a single line of Swift in my life... yet I have a fully working native Mac app that does what I want it to do - all thanks to a free trial of GitHub Copilot and few dozen prompts.
 
@@ -147,9 +147,9 @@ This application is just for me and my partner. If I were to release it to the g
 
 Is it well designed? No. Actually it's still a little annoying to use. But my feedback loop is very quick. I watch my partner use it, see where she's struggling and update it. In less than half an hour, I can spin up a new version and have her try it again.
 
-AI feels like it actually works now. It's helping me complete side projects that I would have been too afraid to even start this time last year. Yet it's costing me something more than the $10 / month that I'll likely end up paying once this Copilot trial expires.
+AI feels like it *actually works* now. It's helping me complete side projects that I would have been too afraid to even start this time last year. Yet it's costing me something more than the $10 / month that I'll likely end up paying once this Copilot trial expires.
 
-But it also feels like my workflow, my approach to problem solving and *my brain itself* is changing. And I know [I'm not the only one](https://tomwojcik.com/posts/2026-02-15/finding-the-right-amount-of-ai/).
+I feel like my workflow, my approach to problem solving and *my brain itself* is changing. And I know [I'm not the only one](https://tomwojcik.com/posts/2026-02-15/finding-the-right-amount-of-ai/).
 
 ## The tradeoffs of fast feedback
 
