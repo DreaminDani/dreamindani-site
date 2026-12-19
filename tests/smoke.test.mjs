@@ -66,7 +66,15 @@ test('all Svelte page routes are represented in the smoke suite', async () => {
 		.filter((file) => file.endsWith(`${sep}+page.svelte`))
 		.map((file) => `/${relative('src/routes', file).split(sep).slice(0, -1).join('/')}`)
 		.sort();
-	assert.deepEqual(routes, ['/', '/book', '/iam', '/portfolio', '/posts', '/posts/[postid]']);
+	assert.deepEqual(routes, [
+		'/',
+		'/book',
+		'/iam',
+		'/portfolio',
+		'/posts',
+		'/posts/[postid]',
+		'/talks/uxpa2023'
+	]);
 });
 
 test('main and unlinked pages render their expected content', async () => {
@@ -75,6 +83,71 @@ test('main and unlinked pages render their expected content', async () => {
 	await page('/portfolio', 'Work and Contributions');
 	await page('/iam', 'Smoke test track');
 	await page('/iam', 'Smoke test bookmark');
+});
+
+test('the UXPA talk renders its transcript and available presentation images', async () => {
+	const html = await page('/talks/uxpa2023', 'Redesigning the design interview');
+	assert.match(html, /<h1 class="sr-only">Redesigning the Design Interview<\/h1>/);
+	assert.match(html, /<h2[^>]*>Redesigning the design interview<\/h2>/);
+	assert.match(html, /<p>This is what a standard interview loop looks like\./);
+	assert.ok(html.includes('Full transcript and slides can be found at:'));
+	assert.ok(html.includes('View the presentation recording'));
+	const iframe = html.match(/<iframe\b[^>]*>/)?.[0];
+	assert.ok(iframe, 'the presentation should be embedded');
+	assert.ok(
+		iframe.includes(
+			'dreamindani-my.sharepoint.com/personal/me_dreamindani_com/_layouts/15/embed.aspx'
+		)
+	);
+	assert.ok(iframe.includes('UniqueId=53efa0f1-51ca-4a98-98ce-65888cc19ea0'));
+	assert.match(iframe, /title="Redesigning the Design Interview presentation recording"/);
+	assert.ok(!html.includes('presentation.htm'));
+	const paths = [
+		'/img/redesigning-the-design-interview/InterviewLoop.png',
+		'/img/redesigning-the-design-interview/InterviewLoop-New.png',
+		...[
+			'Screening%20Loop.png',
+			'Portfolio%20Review.png',
+			'Crit%20Loop.png',
+			'Traditional%20Loop.png',
+			'Offer.png',
+			'Interview-visual.png',
+			'Interview-together.png',
+			'interview-senior.png',
+			'mediocrity1.png',
+			'mediocrity2.png',
+			'mediocrity3.png',
+			'mediocrity4.png',
+			'mediocrity5.png',
+			'mediocrity6.png'
+		].map((image) => `/talks/uxpa2023/presentation/images/${image}`)
+	];
+	const transparentImages = new Set(
+		[
+			'Screening%20Loop.png',
+			'Portfolio%20Review.png',
+			'Crit%20Loop.png',
+			'Traditional%20Loop.png',
+			'Offer.png'
+		].map((image) => `/talks/uxpa2023/presentation/images/${image}`)
+	);
+	for (const path of paths) {
+		const imageTag = html.match(/<img\b[^>]*>/g)?.find((tag) => tag.includes(`src="${path}"`));
+		assert.ok(imageTag, `${path} should be embedded`);
+		assert.match(imageTag, /alt="[^"]+"/);
+		assert.equal(imageTag.includes('uxpa-transparent-diagram'), transparentImages.has(path), path);
+		const response = await realFetch(`${origin}${path}`);
+		assert.equal(response.status, 200);
+		assert.match(response.headers.get('content-type'), /image\/png/);
+	}
+	const video = '/talks/uxpa2023/presentation/images/83mmxZhVpHFIRJKb.mp4';
+	const videoTag = html.match(/<video\b[^>]*>[\s\S]*?<\/video>/)?.[0];
+	assert.ok(videoTag?.includes('controls'));
+	assert.ok(videoTag.includes(`src="${video}"`));
+	assert.ok(html.includes(`href="${video}"`));
+	const response = await realFetch(`${origin}${video}`, { method: 'HEAD' });
+	assert.equal(response.status, 200);
+	assert.match(response.headers.get('content-type'), /video\/mp4/);
 });
 
 test('published posts appear in the listing and render individually', async (t) => {
@@ -120,5 +193,3 @@ test('archived HTML files are served unchanged', async (t) => {
 		});
 	}
 });
-
-test.todo('/talks/uxpa2023 is linked from the portfolio and a post but currently has no page');

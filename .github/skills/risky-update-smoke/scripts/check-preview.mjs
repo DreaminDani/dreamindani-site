@@ -54,6 +54,7 @@ test('main and unlinked pages render', async (t) => {
 	await htmlPage('/', 'People use digital tools every day');
 	await htmlPage('/book', 'Schedule a meeting');
 	await htmlPage('/portfolio', 'Work and Contributions');
+	await htmlPage('/talks/uxpa2023', 'Redesigning the design interview');
 	const iam = await htmlPage('/iam', 'Listening to...');
 	assert.ok(iam.includes('Currently reading...'));
 	if (/Can(?:&#\d+;|&#x[\da-f]+;|'|’)?t get recent listens|No recent tracks found\./i.test(iam)) {
@@ -130,9 +131,4 @@ test('missing routes return 404', async () => {
 	for (const path of ['/this-page-does-not-exist', '/posts/this-post-does-not-exist']) {
 		assert.equal((await request(path)).status, 404, path);
 	}
-});
-
-test('known presentation-page TODO', async (t) => {
-	const response = await request('/talks/uxpa2023');
-	t.diagnostic(`/talks/uxpa2023 returned HTTP ${response.status}; local suite has a TODO.`);
 });

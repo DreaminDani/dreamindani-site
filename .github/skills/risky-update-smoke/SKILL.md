@@ -16,6 +16,6 @@ description: Validate risky dependency or platform updates on dreamindani-site, 
 
    It checks the main and unlinked pages, `/api/posts`, every published post, archived HTML, redirects, and missing routes. It uses live feeds on `/iam` instead of local test fixtures. It allows known Netlify preview injection and archive-link rewriting. Review any feed fallback or failures; do not silently mark new failures as known issues.
 
-5. Report local tests, CI/deployment status, deployed results, and any limitations separately. `/talks/uxpa2023` is currently a known 404 and has a TODO in the local suite; report if its status changes. These HTTP checks do not exercise browser interactions, client-side navigation, or external embeds.
+5. Report local tests, CI/deployment status, deployed results, and any limitations separately. These HTTP checks do not exercise browser interactions, client-side navigation, or external embeds.
 
 Do not merge, close, rebase, or push PRs unless requested or already authorized for the current task. If a preview is unavailable or access is denied, stop that part and report what could not be verified.
