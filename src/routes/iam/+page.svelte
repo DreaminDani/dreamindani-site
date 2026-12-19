@@ -2,8 +2,12 @@
 	import * as Card from '$lib/components/ui/card';
 
 	export let data;
-	let readingList, nowPlaying, nowPlayingError;
-	$: ({ readingList, nowPlaying, nowPlayingError } = data);
+	let readingList, readingListError, nowPlaying, nowPlayingError;
+	$: ({ readingList, readingListError, nowPlaying, nowPlayingError } = data);
+
+	function formatListeningDate(date) {
+		return date.replace(/(\b\d{1,2}:\d{2})(?::\d{2})?(?:\s+(?:[+-]\d{4}|[A-Za-z]{1,5}))?$/, '$1');
+	}
 </script>
 
 <div class="flex flex-col m-2 sm:m-4 md:m-0 md:flex-row gap-8">
@@ -31,7 +35,9 @@
 						<h1 class="font-semibold">{name}</h1>
 						<h2>{artist} - {album}</h2>
 						{#if date}
-							<time class="text-muted-foreground" datetime={isoDate}>{date}</time>
+							<time class="text-muted-foreground" datetime={isoDate}
+								>{formatListeningDate(date)}</time
+							>
 						{/if}
 					</div>
 				</article>
@@ -42,6 +48,11 @@
 		class="flex flex-col gap-2 md:basis-1/2 focus:shadow-md hover:shadow-md hover:cursor-pointer"
 	>
 		<h1 class="text-4xl font-extrabold mb-4">Currently reading...</h1>
+		{#if readingListError}
+			<p class="text-muted-foreground" role="status">{readingListError}</p>
+		{:else if readingList.length === 0}
+			<p class="text-muted-foreground">No recent reads found.</p>
+		{/if}
 		{#each readingList as { title, link, excerpt }}
 			<a target="_blank" rel="noreferrer nofollow" href={link}>
 				<Card.Root class="pb-4">
