@@ -1,66 +1,77 @@
-// Todo remove RSS parser as a dependency
-import { RAINDROP_TEST_TOKEN, LASTFM_API_KEY } from '$env/static/private';
+import { RAINDROP_TEST_TOKEN } from '$env/static/private';
 import { stringify } from 'querystring';
+import Parser from 'rss-parser';
 
 const collectionId = 0;
 const RaindropParams = {
-    perpage: 10,
+	perpage: 10
 };
 
-const LastFMParams = {
-    method: 'user.getrecenttracks',
-    user: 'd3sandoval',
-    api_key: LASTFM_API_KEY,
-    format: 'json',
-    limit: 10,
-};
+const feedParser = new Parser({
+	customFields: {
+		item: [
+			['lfm:track', 'track'],
+			['lfm:artist', 'artist'],
+			['lfm:album', 'album'],
+			['lfm:mbid', 'mbid']
+		]
+	}
+});
 
 export async function load({ fetch }) {
-    let readingList = [];
-    try {
-        const response = await fetch(`https://api.raindrop.io/rest/v1/raindrops/${collectionId}?${stringify(RaindropParams)}`, {
-            headers: {
-                Accept: 'application/json',
-                Authorization: `Bearer ${RAINDROP_TEST_TOKEN}`
-            }
-        })
-        if (!response.ok) {
-            // NOT res.status >= 200 && res.status < 300
-            throw new Error(`raindrops cannot be retrieved. error: ${response.statusText}`)
-        }
-        const data = await response.json()
-        // console.log(data);
-        if (data.items) {
-            readingList = data.items;
-        } else {
-            throw new Error(`raindrops cannot be retrieved from ${JSON.toString(data)}`)
-        }
-    } catch (err) {
-        console.log(err) // output to netlify function log
-    }
+	let readingList = [];
+	try {
+		const response = await fetch(
+			`https://api.raindrop.io/rest/v1/raindrops/${collectionId}?${stringify(RaindropParams)}`,
+			{
+				headers: {
+					Accept: 'application/json',
+					Authorization: `Bearer ${RAINDROP_TEST_TOKEN}`
+				}
+			}
+		);
+		if (!response.ok) {
+			// NOT res.status >= 200 && res.status < 300
+			throw new Error(`raindrops cannot be retrieved. error: ${response.statusText}`);
+		}
+		const data = await response.json();
+		// console.log(data);
+		if (data.items) {
+			readingList = data.items;
+		} else {
+			throw new Error(`raindrops cannot be retrieved from ${JSON.toString(data)}`);
+		}
+	} catch (err) {
+		console.log(err); // output to netlify function log
+	}
 
-    let nowPlaying = [];
-    try {
-        const response = await fetch(`http://ws.audioscrobbler.com/2.0/?${stringify(LastFMParams)}`, {
-            headers: { Accept: 'application/json' }
-        })
-        if (!response.ok) {
-            // NOT res.status >= 200 && res.status < 300
-            throw new Error(`tracks cannot be retrieved. error: ${response.statusText}`)
-        }
-        const data = await response.json()
+	/** @type {Array<{name: string, artist: string, album: string, image?: string, url?: string, date?: string, isoDate?: string, mbid?: string}>} */
+	let nowPlaying = [];
+	let nowPlayingError = null;
+	try {
+		const response = await fetch('https://lfm.xiffy.nl/d3sandoval');
+		if (!response.ok) {
+			throw new Error(`Recent listens feed cannot be retrieved (HTTP ${response.status}).`);
+		}
+		const feed = await feedParser.parseString(await response.text());
+		nowPlaying = feed.items.slice(0, 10).map((item) => ({
+			name: item.track,
+			artist: item.artist,
+			album: item.album,
+			image: item.enclosure?.url,
+			url: item.link,
+			date: item.pubDate,
+			isoDate: item.isoDate,
+			mbid: item.mbid
+		}));
+	} catch (err) {
+		nowPlayingError = "Can't get recent listens";
+		console.error(err); // output to netlify function log
+	}
 
-        if (data.recenttracks && data.recenttracks.track) {
-            nowPlaying = data.recenttracks.track
-        } else {
-            throw new Error(`tracks cannot be retrieved from ${JSON.toString(data)}`)
-        }
-    } catch (err) {
-        console.log(err) // output to netlify function log
-    }
-
-    return {
-        readingList,
-        nowPlaying
-    }
+	return {
+		readingList,
+		nowPlaying,
+		nowPlayingError
+	};
 }
