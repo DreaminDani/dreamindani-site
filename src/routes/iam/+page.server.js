@@ -1,4 +1,4 @@
-import { RAINDROP_TEST_TOKEN } from '$env/static/private';
+import { env } from '$env/dynamic/private';
 import { stringify } from 'querystring';
 import Parser from 'rss-parser';
 
@@ -26,7 +26,7 @@ export async function load({ fetch }) {
 			{
 				headers: {
 					Accept: 'application/json',
-					Authorization: `Bearer ${RAINDROP_TEST_TOKEN}`
+					Authorization: `Bearer ${env.RAINDROP_TEST_TOKEN}`
 				}
 			}
 		);
