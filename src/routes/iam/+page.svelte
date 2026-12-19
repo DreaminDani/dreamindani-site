@@ -5,8 +5,27 @@
 	let readingList, readingListError, nowPlaying, nowPlayingError;
 	$: ({ readingList, readingListError, nowPlaying, nowPlayingError } = data);
 
-	function formatListeningDate(date) {
-		return date.replace(/(\b\d{1,2}:\d{2})(?::\d{2})?(?:\s+(?:[+-]\d{4}|[A-Za-z]{1,5}))?$/, '$1');
+	const listeningDateFormatter = new Intl.DateTimeFormat('en-US', {
+		timeZone: 'America/Denver',
+		weekday: 'short',
+		day: 'numeric',
+		month: 'short',
+		year: 'numeric',
+		hour: '2-digit',
+		minute: '2-digit',
+		hourCycle: 'h23',
+		timeZoneName: 'short'
+	});
+
+	function formatListeningDate(date, isoDate) {
+		let timestamp = Date.parse(isoDate || date);
+		if (Number.isNaN(timestamp) && isoDate) timestamp = Date.parse(date);
+		if (Number.isNaN(timestamp)) return date;
+
+		const parts = Object.fromEntries(
+			listeningDateFormatter.formatToParts(timestamp).map(({ type, value }) => [type, value])
+		);
+		return `${parts.weekday}, ${parts.day} ${parts.month} ${parts.year} ${parts.hour}:${parts.minute} ${parts.timeZoneName}`;
 	}
 </script>
 
@@ -36,7 +55,7 @@
 						<h2>{artist} - {album}</h2>
 						{#if date}
 							<time class="text-muted-foreground" datetime={isoDate}
-								>{formatListeningDate(date)}</time
+								>{formatListeningDate(date, isoDate)}</time
 							>
 						{/if}
 					</div>

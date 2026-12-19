@@ -86,11 +86,13 @@ test('renders album art and falls back when artwork is missing', () => {
 	assert.match(body, /src="\/placeholder\.png"/);
 });
 
-test('shortens listening timestamps while preserving their machine-readable dates', () => {
+test('renders listening timestamps in Denver time, including daylight saving transitions', () => {
 	const tracks = [
 		{ date: 'Sat, 19 Dec 2026 03:01:00 -0000', isoDate: '2026-12-19T03:01:00.000Z' },
-		{ date: 'Sat, 19 Dec 2026 08:31:45 +0530', isoDate: '2026-12-19T03:01:45.000Z' },
-		{ date: 'Sat, 19 Dec 2026 03:01 GMT', isoDate: '2026-12-19T03:01:00.000Z' },
+		{ date: 'Wed, 01 Jul 2026 04:30:45 +0000', isoDate: '2026-07-01T04:30:45.000Z' },
+		{ date: 'Sun, 08 Mar 2026 08:59:00 +0000', isoDate: '2026-03-08T08:59:00.000Z' },
+		{ date: 'Sun, 08 Mar 2026 09:00:00 +0000', isoDate: '2026-03-08T09:00:00.000Z' },
+		{ date: 'Sat, 19 Dec 2026 03:01:00 -0000' },
 		{ date: 'Unknown date' }
 	].map((track) => ({ name: 'Track', artist: 'Artist', album: 'Album', ...track }));
 	const { body } = render(Page, {
@@ -99,10 +101,12 @@ test('shortens listening timestamps while preserving their machine-readable date
 		}
 	});
 
-	assert.match(body, /datetime="2026-12-19T03:01:00\.000Z">Sat, 19 Dec 2026 03:01<\/time>/);
-	assert.match(body, /datetime="2026-12-19T03:01:45\.000Z">Sat, 19 Dec 2026 08:31<\/time>/);
+	assert.match(body, /datetime="2026-12-19T03:01:00\.000Z">Fri, 18 Dec 2026 20:01 MST<\/time>/);
+	assert.match(body, /datetime="2026-07-01T04:30:45\.000Z">Tue, 30 Jun 2026 22:30 MDT<\/time>/);
+	assert.match(body, /datetime="2026-03-08T08:59:00\.000Z">Sun, 8 Mar 2026 01:59 MST<\/time>/);
+	assert.match(body, /datetime="2026-03-08T09:00:00\.000Z">Sun, 8 Mar 2026 03:00 MDT<\/time>/);
+	assert.match(body, />Fri, 18 Dec 2026 20:01 MST<\/time>/);
 	assert.match(body, />Unknown date<\/time>/);
-	assert.doesNotMatch(body, /03:01:00 -0000|08:31:45 \+0530|03:01 GMT/);
 });
 
 test('reports Raindrop failures while preserving recent listens', async (t) => {
