@@ -2,10 +2,13 @@
 	"name": "dreamindani-site",
 	"version": "0.0.1",
 	"type": "module",
+	"packageManager": "pnpm@10.30.3",
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
+		"test": "pnpm run build && node --test tests/*.test.mjs",
+		"test:smoke": "pnpm run build && node --test tests/smoke.test.mjs",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json --watch",
 		"lint": "eslint . && prettier --check .",

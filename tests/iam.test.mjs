@@ -17,9 +17,10 @@ after(() => server.close());
 const readingList = [{ title: 'Reading', link: 'https://example.com' }];
 
 function mockFetch(feedResponse) {
-	return async (url) => {
+	return async (url, options) => {
 		const parsed = new URL(url);
 		if (parsed.hostname === 'api.raindrop.io') {
+			assert.equal(options.headers.Authorization, 'Bearer test-token');
 			return Response.json({ items: readingList });
 		}
 		assert.equal(parsed.protocol, 'https:');
