@@ -2,8 +2,9 @@
 title: 'Bookmark Beat: EP 8'
 description: The video issue 💡 🎥 🎬
 date: '2022-09-17T08:00:00.000Z'
-keywords: ['Bookmark Beat', 'Microsoft', 'Design', 'Future', 'Svelte']
+keywords: ['Newsletter', 'Bookmark Beat', 'Microsoft', 'Design', 'Future', 'Svelte', 'Videos', 'UX Research']
 slug: /bookmark-beat-ep8
+featured: false
 published: true
 ---
 

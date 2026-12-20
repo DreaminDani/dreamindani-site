@@ -2,9 +2,9 @@
 title: "Bookmark Beat: EP 25"
 description: Reflections on a year in design, tech and the world at large
 date: 2026-03-01
-keywords:
-  - Bookmark Beat
+keywords: ['Newsletter', 'Bookmark Beat', 'Opinions', 'AI', 'Design', 'UX Research']
 slug: /bookmark-beat-ep25
+featured: false
 published: true
 ---
 If you're receiving this newsletter, it's because you signed up for the Bookmark Beat sometime in the past 4 years. Thanks for sticking with me and "hello" to all you newcomers! I think you'll like this one.

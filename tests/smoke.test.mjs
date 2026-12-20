@@ -157,6 +157,7 @@ test('published posts appear in the listing and render individually', async (t) 
 	const posts = await response.json();
 	assert.ok(posts.length > 0, 'expected published posts');
 	const listing = await page('/posts', 'Posts | Dani Sandoval');
+	assert.match(listing, /<h1[^>]*>Blog<\/h1>/);
 	const slugs = new Set();
 	for (const post of posts) {
 		assert.ok(post.published);

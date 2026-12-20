@@ -2,8 +2,9 @@
 title: 'Mindful Realities Makeathon: Dragon'
 description: Who are you?
 date: '2017-04-02T01:37:12.384Z'
-keywords: []
+keywords: ['Events/Conferences', 'Design', 'UX Research']
 slug: /mindful-realities-makeathon-dragon-25b3061456c2
+featured: false
 published: true
 ---
 

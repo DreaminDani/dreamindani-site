@@ -2,8 +2,9 @@
 title: 'Bookmark Beat: EP 10'
 description: Preserving the digital world (and the physical one along with it)
 date: '2022-10-24T08:00:00.000Z'
-keywords: ['Bookmark Beat', 'History', 'AI', 'Design Tools']
+keywords: ['Newsletter', 'Bookmark Beat', 'History', 'AI', 'Design Tools', 'Language']
 slug: /bookmark-beat-ep10
+featured: false
 published: true
 ---
 

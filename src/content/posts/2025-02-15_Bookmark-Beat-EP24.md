@@ -2,9 +2,9 @@
 title: "Bookmark Beat: EP 24"
 description: Life is for learning things together
 date: 2025-02-15
-keywords:
-  - Bookmark Beat
+keywords: ['Newsletter', 'Bookmark Beat', 'Photography', 'AI', 'Design', 'Tools']
 slug: /bookmark-beat-ep24
+featured: false
 published: true
 ---
 

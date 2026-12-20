@@ -2,8 +2,9 @@
 title: 'Bookmark Beat: EP 3'
 description: Performance management for designers - followed by UX, UI and API design 
 date: '2022-07-29T18:00:00.000Z'
-keywords: ['Bookmark Beat', 'Design Careers', 'Design Management', 'UX/UI', 'API Design']
+keywords: ['Newsletter', 'Bookmark Beat', 'Opinions', 'Design Careers', 'Design Management', 'UX/UI', 'API Design']
 slug: /bookmark-beat-ep3
+featured: false
 published: true
 ---
 

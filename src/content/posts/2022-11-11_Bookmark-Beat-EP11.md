@@ -2,8 +2,9 @@
 title: 'Bookmark Beat: EP 11'
 description: The highs and lows of portfolios
 date: '2022-11-11T08:00:00.000Z'
-keywords: ['Bookmark Beat', 'Questions', 'Portfolio', 'Games Critique']
+keywords: ['Newsletter', 'Opinions', 'Bookmark Beat', 'Questions', 'Portfolios', 'Games Critique', 'Design Careers', 'Interview']
 slug: /bookmark-beat-ep11
+featured: false
 published: true
 ---
 

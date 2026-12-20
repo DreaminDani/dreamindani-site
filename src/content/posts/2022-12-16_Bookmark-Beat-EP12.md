@@ -2,8 +2,9 @@
 title: 'Bookmark Beat: EP 12'
 description: Finding your "why"
 date: '2022-12-16T08:00:00.000Z'
-keywords: ['Bookmark Beat', 'Career Growth', 'Portfolios', '']
+keywords: ['Newsletter', 'Opinions', 'Bookmark Beat', 'Design Careers', 'Portfolios']
 slug: /bookmark-beat-ep12
+featured: false
 published: true
 ---
 

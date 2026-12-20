@@ -2,9 +2,10 @@
 title: Hack-your-own practice tests on Canvas LMS (using console jQuery)
 description: ''
 date: '2015-06-11T22:03:42.000Z'
-keywords: []
+keywords: ['Tools', 'Software Development']
 slug: >-
   /hack-your-own-practice-tests-on-canvas-lms-using-console-jquery-636dfeb7c38c
+featured: false
 published: true
 ---
 

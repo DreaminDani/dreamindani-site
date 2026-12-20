@@ -2,8 +2,9 @@
 title: 'Bookmark Beat: EP 5'
 description: Damn, diagrams really do help!
 date: '2022-08-11T16:00:00.000Z'
-keywords: ['Bookmark Beat', 'UX Research', 'Video Games', 'Diagrams', 'Information Architecture', 'Design']
+keywords: ['Newsletter', 'Bookmark Beat', 'Tools', 'UX Research', 'Video Games', 'Diagrams', 'Information Architecture', 'Design', 'Accessibility']
 slug: /bookmark-beat-ep5
+featured: false
 published: true
 ---
 

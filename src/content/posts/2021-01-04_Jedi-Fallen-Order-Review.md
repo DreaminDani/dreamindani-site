@@ -2,8 +2,9 @@
 title: 'Forced Perspective - Star Wars Jedi: Fallen Order Review'
 description: 'How do we move on from the mistakes of the past?'
 date: '2021-01-09T18:40:00.000Z'
-keywords: ['Star Wars', 'Game Review', 'Politics']
+keywords: ['Reviews', 'Star Wars', 'Games Critique', 'Politics', 'Video Games', 'History']
 slug: /star-wars-jedi-fallen-order-review
+featured: false
 published: true
 ---
 

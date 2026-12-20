@@ -4,8 +4,9 @@ description: >-
   Yesterday, I posted my 5-point summary of every talk I attended at the User
   Experience Professional Association (UXPA) Conference —…
 date: '2017-06-08T02:15:56.537Z'
-keywords: []
+keywords: ['Events/Conferences', 'Accessibility', 'UX Research', 'Team Culture']
 slug: /uxpa-2017-notes-from-day-2-june-7-7bd94773dd3a
+featured: false
 published: true
 ---
 

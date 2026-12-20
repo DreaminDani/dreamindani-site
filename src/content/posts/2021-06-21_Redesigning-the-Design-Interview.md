@@ -2,8 +2,9 @@
 title: 'Redesigning the Design Interview'
 description: How might we create a more equitable hiring process that respects candidates' time while ensuring that we hire designers with the skills, values and interests needed for the roles we're trying to fill?
 date: '2021-06-12T18:40:00.000Z'
-keywords: ['Design', 'Interview', 'Management']
+keywords: ['Tools', 'Design', 'Interview', 'Management', 'Design Careers', 'Portfolios', 'Accessibility']
 slug: /redesigning-the-design-interview
+featured: true
 published: true
 ---
 

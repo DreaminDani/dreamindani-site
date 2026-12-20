@@ -3,8 +3,9 @@ title: 'Working from home in a time of uncertainty'
 description: >-
   How to be flexible, productive and kind to yourself when working remotely.
 date: '2020-03-24T13:00:00.000Z'
-keywords: []
+keywords: ['Opinions', 'Tools', 'Team Culture', 'Balanced Team']
 slug: /working-from-home-in-a-time-of-uncertainty
+featured: false
 published: true
 ---
 

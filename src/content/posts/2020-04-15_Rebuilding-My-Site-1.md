@@ -3,8 +3,9 @@ title: 'Rebuilding my personal web site with a focus on web standards - Part 1'
 description: >-
   Why I chose to use Hugo and SCSS instead of React
 date: '2020-04-15T13:00:00.000Z'
-keywords: []
+keywords: ['Tools', 'Software Development', 'Accessibility']
 slug: /rebuilding-my-site-1
+featured: false
 published: true
 ---
 

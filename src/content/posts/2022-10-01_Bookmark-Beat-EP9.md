@@ -2,8 +2,9 @@
 title: 'Bookmark Beat: EP 9'
 description: What can we imagine?
 date: '2022-10-01T08:00:00.000Z'
-keywords: ['Bookmark Beat', 'AI', 'Interactive Fiction', 'Generative Art', 'Career']
+keywords: ['Newsletter', 'Opinions', 'Bookmark Beat', 'AI', 'Interactive Fiction', 'Generative Art', 'Design Careers']
 slug: /bookmark-beat-ep9
+featured: false
 published: true
 ---
 

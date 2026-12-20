@@ -2,8 +2,9 @@
 title: 'Rebuilding my site with web standards - Part 2'
 description: "Getting Hugo up and running and styling the home page"
 date: '2020-06-16T13:00:00.000Z'
-keywords: []
+keywords: ['Tools', 'Software Development', 'Accessibility']
 slug: /rebuilding-my-site-2
+featured: false
 published: true
 ---
 

@@ -2,8 +2,9 @@
 title: 'Bookmark Beat: EP 7'
 description: Let's make building things... possible!
 date: '2022-09-03T16:00:00.000Z'
-keywords: ['Bookmark Beat', 'JWST', 'Figma', 'Design Systems', 'Svelte']
+keywords: ['Newsletter', 'Tools', 'Bookmark Beat', 'JWST', 'Figma', 'Design Systems', 'Svelte', 'Accessibility']
 slug: /bookmark-beat-ep7
+featured: false
 published: true
 ---
 

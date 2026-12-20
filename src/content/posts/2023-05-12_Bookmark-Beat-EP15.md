@@ -2,8 +2,9 @@
 title: 'Bookmark Beat: EP 15'
 description: Writers strike, designing for AI and a whole bunch of music 🎶
 date: '2023-05-12T08:00:00.000Z'
-keywords: ['Bookmark Beat', 'AI', 'Regulation', 'Music', 'Videos']
+keywords: ['Newsletter', 'Bookmark Beat', 'AI', 'Regulation', 'Music', 'Videos']
 slug: /bookmark-beat-ep15
+featured: false
 published: true
 ---
 

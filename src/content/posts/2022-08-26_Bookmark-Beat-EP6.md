@@ -2,8 +2,9 @@
 title: 'Bookmark Beat: EP 6'
 description: The blind leading the blind (and why that's a good thing)
 date: '2022-08-26T16:00:00.000Z'
-keywords: ['Bookmark Beat', 'Vision Loss', 'Balanced Team', 'Software Development', 'Design']
+keywords: ['Newsletter', 'Bookmark Beat', 'Opinions', 'Vision Loss', 'Balanced Team', 'Software Development', 'Design', 'Accessibility']
 slug: /bookmark-beat-ep6
+featured: false
 published: true
 ---
 
