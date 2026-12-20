@@ -29,7 +29,7 @@ function mockFetch(feedResponse, raindropResponse = () => Response.json({ items:
 	};
 }
 
-test('parses recent tracks and artwork from RSS, limiting the list to ten', async () => {
+test('parses recent tracks and artwork from RSS, limiting the list to twelve', async () => {
 	const item = `<item>
 		<link>https://www.last.fm/music/Artist/_/Track</link>
 		<pubDate>Sat, 19 Dec 2026 03:01:00 -0000</pubDate>
@@ -39,12 +39,12 @@ test('parses recent tracks and artwork from RSS, limiting the list to ten', asyn
 		<lfm:album>Album</lfm:album>
 		<lfm:mbid>track-id</lfm:mbid>
 	</item>`;
-	const xml = `<?xml version="1.0"?><rss version="2.0" xmlns:lfm="https://www.last.fm/api"><channel>${item.repeat(11)}</channel></rss>`;
+	const xml = `<?xml version="1.0"?><rss version="2.0" xmlns:lfm="https://www.last.fm/api"><channel>${item.repeat(13)}</channel></rss>`;
 	const result = await load({
 		fetch: mockFetch(() => new Response(xml))
 	});
 
-	assert.equal(result.nowPlaying.length, 10);
+	assert.equal(result.nowPlaying.length, 12);
 	assert.deepEqual(result.nowPlaying[0], {
 		name: 'Track & More',
 		artist: 'Artist',
@@ -84,6 +84,29 @@ test('renders album art and falls back when artwork is missing', () => {
 
 	assert.match(body, /src="https:\/\/example\.com\/art"/);
 	assert.match(body, /src="\/placeholder\.png"/);
+});
+
+test('renders reading items as external cards, including items without excerpts', () => {
+	const { body } = render(Page, {
+		props: {
+			data: {
+				readingList: [
+					{ title: 'First read', link: 'https://example.com/first', excerpt: 'A short summary.' },
+					{ title: 'Second read', link: 'https://example.com/second' }
+				],
+				readingListError: null,
+				nowPlaying: [],
+				nowPlayingError: null
+			}
+		}
+	});
+
+	assert.match(body, /class="reading-card[^"]*"[^>]*href="https:\/\/example\.com\/first"/);
+	assert.match(body, /rel="noopener noreferrer nofollow"/);
+	assert.match(body, /<h2>First read<\/h2>/);
+	assert.match(body, /<p>A short summary\.<\/p>/);
+	assert.match(body, /<h2>Second read<\/h2>/);
+	assert.doesNotMatch(body, /Read more/);
 });
 
 test('renders listening timestamps in Denver time, including daylight saving transitions', () => {

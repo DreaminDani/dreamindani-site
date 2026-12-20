@@ -53,7 +53,7 @@ export async function load({ fetch }) {
 			throw new Error(`Recent listens feed cannot be retrieved (HTTP ${response.status}).`);
 		}
 		const feed = await feedParser.parseString(await response.text());
-		nowPlaying = feed.items.slice(0, 10).map((item) => ({
+		nowPlaying = feed.items.slice(0, 12).map((item) => ({
 			name: item.track,
 			artist: item.artist,
 			album: item.album,
