@@ -7,20 +7,23 @@ import { preview } from 'vite';
 const realFetch = globalThis.fetch;
 let server;
 let origin;
+let readingGate;
+let listeningGate;
 
 before(async () => {
 	globalThis.fetch = (input, init) => {
 		const url = new URL(input instanceof Request ? input.url : input);
 		if (url.hostname === 'api.raindrop.io') {
-			return Promise.resolve(
+			return Promise.resolve(readingGate).then(() =>
 				Response.json({ items: [{ title: 'Smoke test bookmark', link: 'https://example.com' }] })
 			);
 		}
 		if (url.href === 'https://lfm.xiffy.nl/d3sandoval') {
-			return Promise.resolve(
-				new Response(
-					'<rss version="2.0" xmlns:lfm="https://www.last.fm/api"><channel><item><lfm:track>Smoke test track</lfm:track><lfm:artist>Smoke test artist</lfm:artist><lfm:album>Smoke test album</lfm:album></item></channel></rss>'
-				)
+			return Promise.resolve(listeningGate).then(
+				() =>
+					new Response(
+						'<rss version="2.0" xmlns:lfm="https://www.last.fm/api"><channel><item><lfm:track>Smoke test track</lfm:track><lfm:artist>Smoke test artist</lfm:artist><lfm:album>Smoke test album</lfm:album></item></channel></rss>'
+					)
 			);
 		}
 		return realFetch(input, init);
@@ -81,8 +84,39 @@ test('main and unlinked pages render their expected content', async () => {
 	await page('/', 'People use digital tools every day');
 	await page('/book', 'Schedule a meeting');
 	await page('/portfolio', 'Work and Contributions');
-	await page('/iam', 'Smoke test track');
-	await page('/iam', 'Smoke test bookmark');
+	await page('/iam', 'Loading recent listens');
+});
+
+test('IAM renders immediately and its feeds resolve independently', async () => {
+	let releaseReading;
+	let releaseListening;
+	readingGate = new Promise((resolve) => (releaseReading = resolve));
+	listeningGate = new Promise((resolve) => (releaseListening = resolve));
+
+	try {
+		const response = await realFetch(`${origin}/iam`, { signal: AbortSignal.timeout(5000) });
+		assert.equal(response.status, 200);
+		const html = await response.text();
+		assert.ok(html.includes('Loading recent reads'));
+		assert.ok(html.includes('Loading recent listens'));
+		assert.ok(!html.includes('Smoke test bookmark'));
+		assert.ok(!html.includes('Smoke test track'));
+
+		const reading = realFetch(`${origin}/api/iam/reading`, { signal: AbortSignal.timeout(5000) });
+		const listening = realFetch(`${origin}/api/iam/listening`, {
+			signal: AbortSignal.timeout(5000)
+		});
+		releaseReading();
+		assert.equal((await (await reading).json()).items[0].title, 'Smoke test bookmark');
+
+		releaseListening();
+		assert.equal((await (await listening).json()).items[0].name, 'Smoke test track');
+	} finally {
+		releaseReading();
+		releaseListening();
+		readingGate = undefined;
+		listeningGate = undefined;
+	}
 });
 
 test('portfolio shows ClickHouse above Equall with the updated experience descriptions', async () => {
