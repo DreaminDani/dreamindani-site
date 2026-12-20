@@ -42,7 +42,7 @@
 	<p class="text-muted-foreground">Enable JavaScript to load recent listens and reads.</p>
 </noscript>
 
-<div class="flex flex-col m-2 sm:m-4 md:m-0 md:flex-row gap-8">
+<div class="flex flex-col mx-2 sm:mx-4 md:mx-0 md:flex-row gap-8">
 	<div class="flex flex-col gap-4 md:basis-1/2">
 		<h1 class="text-4xl font-extrabold mb-4">Listening to...</h1>
 		{#if !nowPlaying}

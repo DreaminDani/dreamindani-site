@@ -192,19 +192,17 @@
 	.posts {
 		max-width: 76rem;
 		margin: 0 auto;
-		padding: 3rem 0.75rem 6rem;
+		padding: 0 0.75rem 6rem;
 	}
 
 	.posts-intro {
-		padding: 1rem 0 2rem;
+		padding: 0 0 2rem;
 	}
 
 	.posts-intro h1 {
-		margin-top: 0.8rem;
-		font-size: clamp(2.4rem, 6vw, 4.5rem);
-		font-weight: 700;
-		letter-spacing: -0.05em;
-		line-height: 1.05;
+		font-size: 2.25rem;
+		font-weight: 800;
+		line-height: 2.5rem;
 	}
 
 	.featured {
@@ -463,10 +461,6 @@
 	}
 
 	@media (max-width: 480px) {
-		.posts {
-			padding-top: 1.5rem;
-		}
-
 		.archive-list a {
 			flex-direction: column;
 		}
