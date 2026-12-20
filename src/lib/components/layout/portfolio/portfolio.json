@@ -7,7 +7,7 @@
       "inverted": false,
       "title": "University of Washington",
       "subtitle": "Academic Research",
-      "description": "Exploring Academic Access to Information: Human Centered Design and Engineering (HCDE)",
+      "description": "Senior Thesis: Exploring Academic Access to Information (HCDE).",
       "active": false
     },
     {
@@ -18,7 +18,7 @@
       "inverted": true,
       "title": "Discuss.io",
       "subtitle": "UX Research & Design",
-      "description": "Building tools for qualitative researchers - guided by quant & qual",
+      "description": "Built online video research tools for global marketing teams (Unilever, Pepsico, Mondelēz).",
       "active": false
     },
     {
@@ -29,7 +29,7 @@
       "inverted": false,
       "title": "VMware Pivotal Labs",
       "subtitle": "Consulting & Facilitation",
-      "description": "Developing strategies for incorporating design onto balanced teams and across client contexts",
+      "description": "Developed strategies for incorporating design onto balanced teams and across client contexts (USAF, Humana, Liberty Mutual).",
       "active": false
     },
     {
@@ -40,30 +40,43 @@
       "inverted": false,
       "title": "Chipper Cash",
       "subtitle": "Director of Design during Hypergrowth",
-      "description": "Built a diverse and inclusive team to design global equitable solutions",
+      "description": "First full-time designer at a rapidly-scaling global FinTech. Built a multi-cultural and inclusive team to tackle challenging design problems across Africa and around the world.",
       "active": false
     },
     {
       "image": "/img/portfolio/stemma.png",
+      "imageOffsetX": "4%",
+      "imageBackground": "rgba(10, 25, 48, 1)",
       "url": "/archive/more-than-a-makeover-a-behind-the-scenes-look-at-stemmas-redesign.html",
       "logo": "/img/portfolio/stemma-logo.png",
       "color": "rgba(10, 25, 48, 1)",
       "inverted": false,
       "title": "Stemma/Teradata",
       "subtitle": "Leading Design for the Data Domain",
-      "description": "Fostering a user-centered approach to data governance and open source tools",
+      "description": "Fostered a user-centered approach to data governance and discovery, as the first designer at the company, through to acquisition by Teradata.",
       "active": false
     },
     {
-      "image": "/img/portfolio/equall.png",
+      "image": "/img/portfolio/equall-dashboard.png",
+      "imageFit": "contain",
+      "imageScale": 1,
+      "imageBackground": "linear-gradient(135deg, #3f0a27, #8b3e67 55%, #f0add2)",
       "url": "https://equall.com",
       "logo": "/img/portfolio/equall-logo.png",
       "color": "rgba(255, 255, 255, 1)",
       "inverted": true,
       "title": "Equall",
       "subtitle": "Designing Frontier AI Systems for Law",
-      "description": "Combining machine learning techniques to a nuanced understanding of legal workflows",
+      "description": "Led design for a novel user-centered AI application for corporate law - combining machine learning techniques with a nuanced understanding of legal workflows.",
       "active": false
+    },
+    {
+      "image": "/img/portfolio/clickhouse.png",
+      "imageFit": "contain",
+      "imageBackground": "radial-gradient(ellipse at top left, #302d15, transparent 60%), radial-gradient(ellipse at bottom right, #10192f, transparent 60%), #0b0b0d",
+      "url": "https://clickhouse.com",
+      "title": "ClickHouse",
+      "description": "Delivering AI-enabled user experiences using the world’s fastest OLAP database."
     }
   ]
   

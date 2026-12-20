@@ -289,13 +289,18 @@
 		font-weight: 700;
 	}
 
-	.card-action span {
+	.card-action span,
+	.archive-date span {
 		display: inline-block;
-		margin-left: 0.3rem;
 		transition: transform 180ms ease;
 	}
 
-	.post-card:hover .card-action span {
+	.card-action span {
+		margin-left: 0.3rem;
+	}
+
+	.post-card:hover .card-action span,
+	.archive-list a:hover .archive-date span {
 		transform: translate(3px, -3px);
 	}
 
@@ -469,7 +474,8 @@
 
 	@media (prefers-reduced-motion: reduce) {
 		.post-card,
-		.card-action span {
+		.card-action span,
+		.archive-date span {
 			transition: none;
 		}
 	}

@@ -85,6 +85,42 @@ test('main and unlinked pages render their expected content', async () => {
 	await page('/iam', 'Smoke test bookmark');
 });
 
+test('portfolio shows ClickHouse above Equall with the updated experience descriptions', async () => {
+	const html = await page('/portfolio', 'ClickHouse');
+	const clickhouse = html.indexOf('>ClickHouse</h2>');
+	const equall = html.indexOf('>Equall</h2>');
+	assert.ok(clickhouse >= 0 && equall > clickhouse);
+	assert.ok(
+		html.includes('Delivering AI-enabled user experiences using the world’s fastest OLAP database.')
+	);
+	assert.ok(html.includes('Led design for a novel user-centered AI application for corporate law'));
+	assert.ok(html.includes('through to acquisition by Teradata.'));
+	assert.ok(
+		html.includes(
+			'First full-time designer at a rapidly-scaling global FinTech. Built a multi-cultural and inclusive team to tackle challenging design problems across Africa and around the world.'
+		)
+	);
+	assert.ok(html.includes('src="/img/portfolio/clickhouse.png"'));
+	const images = html.match(/<img\b[^>]*>/g) ?? [];
+	const clickhouseImage = images.find((image) => image.includes('/img/portfolio/clickhouse.png'));
+	const equallImage = images.find((image) => image.includes('/img/portfolio/equall-dashboard.png'));
+	const stemmaImage = images.find((image) => image.includes('/img/portfolio/stemma.png'));
+	assert.match(clickhouseImage, /object-fit:\s*contain/);
+	assert.match(equallImage, /object-fit:\s*contain/);
+	assert.match(equallImage, /scale\(1\)/);
+	assert.match(stemmaImage, /translateX\(4%\)/);
+	assert.match(html, /background:\s*linear-gradient\(135deg, #3f0a27/);
+	assert.match(html, /background:\s*radial-gradient\(ellipse at top left/);
+	for (const imagePath of [
+		'/img/portfolio/clickhouse.png',
+		'/img/portfolio/equall-dashboard.png'
+	]) {
+		const image = await realFetch(`${origin}${imagePath}`);
+		assert.equal(image.status, 200);
+		assert.match(image.headers.get('content-type'), /image\/png/);
+	}
+});
+
 test('the UXPA talk renders its transcript and available presentation images', async () => {
 	const html = await page('/talks/uxpa2023', 'Redesigning the design interview');
 	assert.match(html, /<h1 class="sr-only">Redesigning the Design Interview<\/h1>/);

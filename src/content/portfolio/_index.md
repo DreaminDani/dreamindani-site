@@ -16,6 +16,7 @@
 - "Design Thinking" as a _Rural American Digital Lab (RADLab)_ Instructor (September 2018)
 
 ## Communities
+- Leading Design by Clearleft (July 2022 - Present)
 - HMNTYCNTRD Member (Jan 2021 - Present)
 - Svelte Newsletter Author (Fall 2020 - Present)
 - Playahead Games Founder/Developer (Summer 2020 - Present)
@@ -34,6 +35,7 @@
 - HackTheCD: Designer, Developer & 1st Place Winner (September 2014)
 
 ## Contracts
+- Equall: AI Design System Workflow (Summer 2026)
 - AssetSprout: Initial Design (Winter 2022-2023)
 - Liberty Mutual: Product Designer (Spring 2020)
 - Humana : Product Designer (Winter 2020)
@@ -41,7 +43,7 @@
 - IThinkSAM Scholar-Advocate-Match platform: Intial Designer/Developer (Fall 2017)
 - Howtochangetheworld.org (Now Radish Conversations): Initial Designer/Developer (Summer 2017)
 - The-PW.net (The Practical Woman Blog) & Practical Provisions: Designer/Developer/Maintainer (Summer 2017 - Present)
-- Self-Represented Litigant's Network (SRLN) American Bar Association (ABA) Pre-Conference: Coordinator (Spring, 2016)
+- Self-Represented Litigant's Network (SRLN) American Bar Association (ABA) Pre-Conference: Coordinator (Spring 2016)
 - Washington Civil & Disability Advocate (WACDA): Logo Design (December 2015)
 
 ## Alumni & Student Involvement
