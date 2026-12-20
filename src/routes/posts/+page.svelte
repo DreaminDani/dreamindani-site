@@ -1,5 +1,6 @@
 <script>
 	import { tick } from 'svelte';
+	import ChevronDown from 'lucide-svelte/icons/chevron-down';
 	import { formatDate } from '$lib/utils';
 	import {
 		filterPosts,
@@ -134,7 +135,9 @@
 							on:click={clearFilter}>×</button
 						>
 					{:else}
-						<span class="filter-chevron" aria-hidden="true">⌄</span>
+						<span class="filter-chevron" class:open aria-hidden="true"
+							><ChevronDown size={16} /></span
+						>
 					{/if}
 				</div>
 				{#if open}
@@ -365,6 +368,14 @@
 		pointer-events: none;
 	}
 
+	.filter-chevron :global(svg) {
+		transition: transform 100ms ease;
+	}
+
+	.filter-chevron.open :global(svg) {
+		transform: rotate(-180deg);
+	}
+
 	.clear-filter {
 		font-size: 1.2rem;
 		line-height: 1;
@@ -469,7 +480,8 @@
 	@media (prefers-reduced-motion: reduce) {
 		.post-card,
 		.card-action span,
-		.archive-date span {
+		.archive-date span,
+		.filter-chevron :global(svg) {
 			transition: none;
 		}
 	}
