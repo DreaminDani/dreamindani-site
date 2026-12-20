@@ -226,6 +226,9 @@ test('published posts appear in the listing and render individually', async (t) 
 	assert.match(response.headers.get('content-type'), /application\/json/);
 	const posts = await response.json();
 	assert.ok(posts.length > 0, 'expected published posts');
+	const visionLossPost = posts.find((post) => post.slug === 'bookmark-beat-ep16');
+	assert.ok(visionLossPost?.keywords.includes('Vision Loss'));
+	assert.ok(posts.every((post) => !post.keywords?.includes('Blindness')));
 	const listing = await page('/posts', 'Posts | Dani Sandoval');
 	assert.match(listing, /<h1[^>]*>Blog<\/h1>/);
 	const slugs = new Set();

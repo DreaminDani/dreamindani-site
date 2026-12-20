@@ -78,3 +78,12 @@ test('filters live by related topics and narrows to a selected suggestion', () =
 	assert.deepEqual(filterPosts(posts, 'unrelated'), []);
 	assert.deepEqual(filterPosts(posts, ''), posts);
 });
+
+test('finds vision loss posts through blindness searches and selects the canonical keyword', () => {
+	const posts = [{ keywords: ['Vision Loss'] }, { keywords: ['Accessibility'] }];
+	const keywords = getPostKeywords(posts);
+	assert.deepEqual(matchPostKeywords(keywords, 'BLIND'), ['Vision Loss']);
+	assert.deepEqual(matchPostKeywords(keywords, 'blindness'), ['Vision Loss']);
+	assert.deepEqual(filterPosts(posts, 'blindness'), [posts[0]]);
+	assert.deepEqual(filterPosts(posts, 'Vision Loss', 'Vision Loss'), [posts[0]]);
+});

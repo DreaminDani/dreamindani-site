@@ -2,7 +2,7 @@
 title: 'Bookmark Beat: EP 16'
 description: On blindness, respecting human vulnerabilities and designing better interactions
 date: '2023-07-16T08:00:00.000Z'
-keywords: ['Newsletter', 'Bookmark Beat', 'Blindness', 'Design', 'Interaction Design', 'Cool Things', 'Vision Loss', 'Accessibility']
+keywords: ['Newsletter', 'Bookmark Beat', 'Design', 'Interaction Design', 'Cool Things', 'Vision Loss', 'Accessibility']
 slug: /bookmark-beat-ep16
 featured: false
 published: true

@@ -24,7 +24,7 @@ export function getPostKeywords(posts) {
 
 const synonyms = [
 	['Accessibility', 'A11y', 'accessible', 'disability', 'disabilities', 'inclusive design'],
-	['Blindness', 'Vision Loss', 'blind', 'low vision', 'sight'],
+	['Vision Loss', 'blindness', 'blind', 'low vision', 'sight'],
 	['AI', 'artificial intelligence', 'machine learning', 'generative ai', 'llm'],
 	['Video Games', 'gaming', 'games'],
 	['Games Critique', 'Game Review', 'game reviews', 'game criticism'],
