@@ -34,22 +34,7 @@
 
 <style>
 	.portfolio-image {
-		position: relative;
 		overflow: hidden;
 		border-radius: 1.5rem;
-	}
-
-	.portfolio-image::after {
-		position: absolute;
-		inset: 0;
-		background: linear-gradient(
-			to bottom,
-			hsl(var(--background) / 0.9),
-			transparent 40%,
-			transparent 60%,
-			hsl(var(--background) / 0.95)
-		);
-		content: '';
-		pointer-events: none;
 	}
 </style>
