@@ -1,6 +1,6 @@
 ---
-title: 'Bookmark Beat: EP 17'
-description: Making space for yourself and connecting with others
+title: "Making space for yourself and connecting with others"
+description: "Bookmark Beat: EP 17"
 date: '2023-09-21T08:00:00.000Z'
 keywords: ['Newsletter', 'Bookmark Beat', 'Making Space', 'Photography', 'Books', 'Gender', 'Accessibility', 'Vision Loss']
 slug: /bookmark-beat-ep17

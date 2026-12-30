@@ -1,6 +1,6 @@
 ---
-title: 'Bookmark Beat: EP 8'
-description: The video issue 💡 🎥 🎬
+title: "The video issue 💡 🎥 🎬"
+description: "Bookmark Beat: EP 8"
 date: '2022-09-17T08:00:00.000Z'
 keywords: ['Newsletter', 'Bookmark Beat', 'Microsoft', 'Design', 'Future', 'Svelte', 'Videos', 'UX Research']
 slug: /bookmark-beat-ep8

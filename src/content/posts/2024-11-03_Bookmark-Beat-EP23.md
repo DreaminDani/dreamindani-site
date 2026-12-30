@@ -1,6 +1,6 @@
 ---
-title: "Bookmark Beat: EP 23"
-description: On the nature of patterns, first principles and inclusionary design
+title: "On the nature of patterns, first principles and inclusionary design"
+description: "Bookmark Beat: EP 23"
 date: 2024-11-03T08:00:00.000Z
 keywords: ['Newsletter', 'Bookmark Beat', 'Design', 'Opinions', 'Interaction Design', 'UX Research']
 slug: /bookmark-beat-ep23

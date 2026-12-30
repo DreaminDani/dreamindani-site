@@ -1,6 +1,6 @@
 ---
-title: 'Bookmark Beat: EP 22'
-description: Breaking things down into the smallest pieces
+title: "Breaking things down into the smallest pieces"
+description: "Bookmark Beat: EP 22"
 date: '2024-08-31T08:00:00.000Z'
 keywords: ['Newsletter', 'Bookmark Beat', 'Opinions', 'Design', 'UX Research', 'Questions']
 slug: /bookmark-beat-ep22

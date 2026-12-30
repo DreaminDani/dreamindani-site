@@ -1,6 +1,6 @@
 ---
-title: "Bookmark Beat: EP 25"
-description: Reflections on a year in design, tech and the world at large
+title: "Reflections on a year in design, tech and the world at large"
+description: "Bookmark Beat: EP 25"
 date: 2026-03-01
 keywords: ['Newsletter', 'Bookmark Beat', 'Opinions', 'AI', 'Design', 'UX Research']
 slug: /bookmark-beat-ep25

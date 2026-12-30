@@ -1,6 +1,6 @@
 ---
-title: 'Bookmark Beat: EP 20'
-description: Design's role in decision making
+title: "Design's role in decision making"
+description: "Bookmark Beat: EP 20"
 date: '2024-05-17T08:00:00.000Z'
 keywords: ['Newsletter', 'Bookmark Beat', 'Opinions', 'Design', 'Decision Making', 'Design Careers']
 slug: /bookmark-beat-ep20

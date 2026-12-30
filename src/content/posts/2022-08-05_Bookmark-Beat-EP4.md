@@ -1,6 +1,6 @@
 ---
-title: 'Bookmark Beat: EP 4'
-description: What's the point of UX research, anyway?
+title: "What's the point of UX research, anyway?"
+description: "Bookmark Beat: EP 4"
 date: '2022-08-06T11:00:00.000Z'
 keywords: ['Newsletter', 'Bookmark Beat', 'Opinions', 'UX Research', 'Music', 'D&D', 'Design']
 slug: /bookmark-beat-ep4

@@ -1,6 +1,6 @@
 ---
-title: 'Bookmark Beat: EP 1'
-description: Leadership, language and a check-in on FinTech
+title: "Leadership, language and a check-in on FinTech"
+description: "Bookmark Beat: EP 1"
 date: '2022-07-15T18:00:00.000Z'
 keywords: ['Newsletter', 'Bookmark Beat', 'Leadership', 'Data', 'Language', 'Design Systems', 'FinTech', 'Information Architecture']
 slug: /bookmark-beat-ep1

@@ -1,6 +1,6 @@
 ---
-title: 'Bookmark Beat: EP 21'
-description: Standups and blameless cultures
+title: "Standups and blameless cultures"
+description: "Bookmark Beat: EP 21"
 date: '2024-06-15T08:00:00.000Z'
 keywords: ['Newsletter', 'Bookmark Beat', 'Opinions', 'Standups', 'Team Culture', 'Balanced Team']
 slug: /bookmark-beat-ep21

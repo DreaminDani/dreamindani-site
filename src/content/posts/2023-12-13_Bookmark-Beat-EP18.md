@@ -1,6 +1,6 @@
 ---
-title: 'Bookmark Beat: EP 18'
-description: AI's attempts to replace human creativity + how we can build a better design field
+title: "AI's attempts to replace human creativity + how we can build a better design field"
+description: "Bookmark Beat: EP 18"
 date: '2023-12-13T08:00:00.000Z'
 keywords: ['Newsletter', 'Bookmark Beat', 'AI', 'Creating Art', 'Empowerment', 'Opinions', 'Design', 'Music']
 slug: /bookmark-beat-ep18

@@ -1,6 +1,6 @@
 ---
-title: 'Bookmark Beat: EP 2'
-description: Customer profiles, accessibility reviews & my new focus setup
+title: "Customer profiles, accessibility reviews & my new focus setup"
+description: "Bookmark Beat: EP 2"
 date: '2022-07-22T18:00:00.000Z'
 keywords: ['Newsletter', 'Bookmark Beat', 'Accessibility', 'Tools', 'Customer Profiles', 'FinTech']
 slug: /bookmark-beat-ep2

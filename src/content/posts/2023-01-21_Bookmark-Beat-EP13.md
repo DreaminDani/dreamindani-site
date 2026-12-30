@@ -1,6 +1,6 @@
 ---
-title: 'Bookmark Beat: EP 13'
-description: Contributing more to open source + a Svelte Newsletter showcase rewind ⏪
+title: "Contributing more to open source + a Svelte Newsletter showcase rewind ⏪"
+description: "Bookmark Beat: EP 13"
 date: '2023-01-21T08:00:00.000Z'
 keywords: ['Newsletter', 'Bookmark Beat', 'Open Source', 'Svelte', 'Information Architecture', 'Tools']
 slug: /bookmark-beat-ep13

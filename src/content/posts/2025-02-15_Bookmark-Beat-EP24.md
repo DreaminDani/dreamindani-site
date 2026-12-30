@@ -1,6 +1,6 @@
 ---
-title: "Bookmark Beat: EP 24"
-description: Life is for learning things together
+title: "Life is for learning things together"
+description: "Bookmark Beat: EP 24"
 date: 2025-02-15
 keywords: ['Newsletter', 'Bookmark Beat', 'Photography', 'AI', 'Design', 'Tools']
 slug: /bookmark-beat-ep24

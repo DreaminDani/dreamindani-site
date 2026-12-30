@@ -1,6 +1,6 @@
 ---
-title: 'Bookmark Beat: EP 12'
-description: Finding your "why"
+title: "Finding your \"why\""
+description: "Bookmark Beat: EP 12"
 date: '2022-12-16T08:00:00.000Z'
 keywords: ['Newsletter', 'Opinions', 'Bookmark Beat', 'Design Careers', 'Portfolios']
 slug: /bookmark-beat-ep12

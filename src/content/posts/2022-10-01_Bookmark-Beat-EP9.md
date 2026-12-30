@@ -1,6 +1,6 @@
 ---
-title: 'Bookmark Beat: EP 9'
-description: What can we imagine?
+title: "What can we imagine?"
+description: "Bookmark Beat: EP 9"
 date: '2022-10-01T08:00:00.000Z'
 keywords: ['Newsletter', 'Opinions', 'Bookmark Beat', 'AI', 'Interactive Fiction', 'Generative Art', 'Design Careers']
 slug: /bookmark-beat-ep9

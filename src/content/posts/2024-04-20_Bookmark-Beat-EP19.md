@@ -1,6 +1,6 @@
 ---
-title: 'Bookmark Beat: EP 19'
-description: New year, new me!
+title: "New year, new me!"
+description: "Bookmark Beat: EP 19"
 date: '2024-04-20T08:00:00.000Z'
 keywords: ['Newsletter', 'Bookmark Beat', 'Design', 'AI', 'Music', 'Video Games', 'Books']
 slug: /bookmark-beat-ep19
